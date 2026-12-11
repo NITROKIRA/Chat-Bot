@@ -3,6 +3,7 @@ package com.pizzapal.controller;
 import com.pizzapal.dto.BookingRequest;
 import com.pizzapal.model.TableBooking;
 import com.pizzapal.service.BookingService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -19,11 +20,8 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 public class BookingController {
 
-    private final BookingService bookingService;
-
-    public BookingController(BookingService bookingService) {
-        this.bookingService = bookingService;
-    }
+    @Autowired
+    private BookingService bookingService;
 
     @PostMapping
     public ResponseEntity<TableBooking> createBooking(@RequestBody BookingRequest request) {

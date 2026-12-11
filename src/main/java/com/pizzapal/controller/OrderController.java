@@ -3,6 +3,7 @@ package com.pizzapal.controller;
 import com.pizzapal.dto.OrderRequest;
 import com.pizzapal.model.Order;
 import com.pizzapal.service.OrderService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -20,11 +21,8 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 public class OrderController {
 
-    private final OrderService orderService;
-
-    public OrderController(OrderService orderService) {
-        this.orderService = orderService;
-    }
+    @Autowired
+    private OrderService orderService;
 
     @PostMapping
     public ResponseEntity<Order> createOrder(@RequestBody OrderRequest request) {
